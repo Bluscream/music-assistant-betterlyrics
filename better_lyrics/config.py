@@ -8,8 +8,8 @@ from music_assistant_models.config_entries import ConfigEntry
 from music_assistant_models.enums import ConfigEntryType
 
 if TYPE_CHECKING:
-    from music_assistant_models.config_entries import ConfigValueType
     from music_assistant.mass import MusicAssistant
+    from music_assistant_models.config_entries import ConfigValueType
 
 CONF_API_URL = "api_url"
 CONF_API_KEY = "api_key"
