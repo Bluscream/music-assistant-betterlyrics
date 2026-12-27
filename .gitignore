@@ -1,15 +1,13 @@
-# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
 *$py.class
-
-# OS files
 .DS_Store
-Thumbs.db
-Desktop.ini
-
-# IDEs
-.idea/
 .vscode/
+.idea/
 *.swp
-*.swo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.venv/
+ma-src/

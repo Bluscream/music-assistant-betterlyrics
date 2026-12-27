@@ -5,12 +5,13 @@ A custom metadata provider plugin for [Music Assistant](https://github.com/music
 ## Features
 
 - **Synced Lyrics:** Parses TTML from the BetterLyrics API into standard `LRC` format so that Music Assistant can render them as synced/karaoke-style lyrics.
-- **Word-Level Sync:** Optional feature to parse word-level timestamps (e.g. `<00:10.15>`) from TTML span elements.
 - **Clean Subtitle Annotations:** Option to strip annotations such as `[Chorus]`, `(Guitar Solo)`, etc., to keep lyrics clean.
 - **Exclude Instrumentals:** Skips lyrics lookups for tracks marked or named as instrumental.
 - **Duration Tolerance:** Configurable duration matching checks to ensure the retrieved lyrics match your audio file's duration.
 
 ---
+
+Requires Music Assistant 2.11 or newer.
 
 ## Installation
 
@@ -53,10 +54,6 @@ if [ -n "${PROVIDERS_DIR}" ]; then
         done
     fi
 
-    # Install dependencies if simplyrics is present
-    if [ -d "${PROVIDERS_DIR}/simplyrics" ]; then
-        /app/venv/bin/uv pip install ytmusicapi
-    fi
 fi
 
 # Run the original entrypoint logic
@@ -86,12 +83,18 @@ Once installed and activated in **Music Assistant -> Settings -> Integration / P
    ```text
    https://lyrics-api.boidu.dev/getLyrics
    ```
-2. **Duration Tolerance (seconds):** Maximum difference in seconds allowed between track duration and lyrics duration. Set to `0` to disable the check. Default is `10`.
-3. **Exclude Instrumental Tracks:** Toggle whether to skip looking up lyrics for tracks labeled as instrumental. Default is `true`.
-4. **Enable Word-Level Sync:** Toggle whether to parse word-level timestamps from TTML spans or keep it line-synced only. Default is `false`.
-5. **Clean Subtitle Annotations:** Toggle to strip tags like `[Chorus]`, `(Guitar Solo)`, etc. from the lyrics. Default is `false`.
+2. **API key** and **Authorization token:** Without a key, the API only returns lyrics that somebody has requested before.
+3. **Duration tolerance (seconds):** Rejects lyrics made for a recording whose length differs by more than this. `0` disables the check. Default is `3`.
+4. **Exclude instrumental tracks:** Default is on.
+5. **Remove annotations:** Strips `[Chorus]`, `(Guitar Solo)` and everything else in brackets. Default is off.
 
 ---
+
+## Development
+
+`ruff format --check .`, `ruff check .`, `mypy` and `pytest`, in a virtualenv with Music Assistant 2.11
+(see the [Guest Player README](https://github.com/Bluscream/music-assistant-guest-player#development-tests-and-lint)
+for how to create one) plus the packages from `requirements-dev.txt` and `better_lyrics/manifest.json`.
 
 ## Support Disclaimer
 
